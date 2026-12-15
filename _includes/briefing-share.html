@@ -1,0 +1,8 @@
+{%- comment -%}The publication pipeline requires this exact article tag. Numbering is per edition; keep published items in their original order so existing links remain stable.{%- endcomment -%}
+{%- assign parts = include.body | split: '<article class="briefing-item">' -%}
+{{- parts.first -}}
+{%- for part in parts offset:1 -%}
+  {%- assign item_id = forloop.index | prepend: 'notizia-' -%}
+  {%- assign heading = part | split: '</h2>' | first | split: '<h2>' | last | strip_html | strip -%}
+<article class="briefing-item" id="{{ item_id }}"><a class="briefing-share" href="{{ include.issue.url | absolute_url }}#{{ item_id }}" aria-label="Condividi: {{ heading | escape }}" title="Condividi questa notizia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/></svg></a>{{ part }}
+{%- endfor -%}

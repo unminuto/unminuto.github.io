@@ -16,7 +16,9 @@ title: Oggi
 </section>
 
 <article class="homepage-briefing" aria-labelledby="today-title">
-  {{ latest_issue.content }}
+  {% assign issue_day = latest_issue.date | date: '%Y%m%d' | plus: 0 %}
+  {% if issue_day >= 20261215 %}{% include briefing-share.html body=latest_issue.content issue=latest_issue %}{% else %}{{ latest_issue.content }}{% endif %}
+  {% if issue_day >= 20261215 %}<script defer src="{{ '/assets/js/briefing-share.js' | relative_url }}"></script>{% endif %}
 </article>
 
 <section class="archive-preview compact-archive" aria-labelledby="archive-title">

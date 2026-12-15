@@ -567,3 +567,10 @@ body { background:#f7f7f5; color:#202b35; }
   .masthead-byline { margin:0; padding-left:.65rem; border-left:1px solid var(--border); }
   .content { padding-top:2rem; }
 }
+
+/* Per-item links appear only in editions published from 15 December 2026. */
+.briefing-item[id^="notizia-"] { scroll-margin-top:1rem; }
+.briefing-share { float:right; display:inline-flex; align-items:center; justify-content:center; width:2.75rem; height:2.75rem; margin:0 0 .4rem .65rem; color:inherit; border:1px solid currentColor; }
+.briefing-share svg { width:1.15rem; height:1.15rem; }
+.briefing-share:hover, .briefing-share:focus-visible { color:var(--neon-violet); background:var(--neon-pink); }
+.briefing-share:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
