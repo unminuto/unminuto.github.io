@@ -551,7 +551,6 @@ body { background:#f7f7f5; color:#202b35; }
   .homepage-briefing, .compact-archive { max-width:900px; margin-left:auto; margin-right:auto; }
   .homepage-briefing { padding-top:1.35rem; }
   .briefing-item-title, .briefing-item-body p { max-width:none; }
-  .briefing-image--daily { display:none; }
 }
 
 /* The desktop masthead is navigation, not a hero: keep brand and controls on one compact line. */
@@ -619,8 +618,14 @@ body { background:#f7f7f5; color:#202b35; }
 .all-sources ul { margin:0; padding-left:1.15rem; display:grid; gap:.45rem; }
 .all-sources li { font-size:.86rem; line-height:1.45; }
 
+/* Compact editorial spot illustration styling across viewports (Option C). */
+.briefing-image--daily { display:flex; flex-direction:column; margin:0 0 1.25rem; background:#f4efea; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.briefing-image--daily img { display:block; width:100%; max-height:210px; aspect-ratio:4 / 3; object-fit:contain; margin:0; border:0; border-left:0; border-radius:0; background:#f4efea; }
+.briefing-image--daily img[src*="dot-field"] { object-fit:cover; background:#251848; }
+.briefing-image--daily figcaption { margin:0; padding:.6rem .9rem; font-size:.71rem; line-height:1.4; color:var(--muted); border-top:1px solid var(--border); background:var(--surface); }
+
 /* Desktop editorial layout (>= 960px): magazine lead spread, split-column story cards,
-   inline navigation, full content parity with mobile (daily image restored). */
+   inline navigation, full content parity with mobile. */
 @media (min-width:960px) {
   .newsletter-signup-bar .container,
   .masthead .container,
@@ -667,17 +672,18 @@ body { background:#f7f7f5; color:#202b35; }
   .homepage-briefing { max-width:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:1.75rem; row-gap:1.5rem; align-items:stretch; }
   .homepage-briefing > * { grid-column:1 / -1; min-width:0; }
 
-  /* Restore daily Wikimedia Dot-field artwork on desktop & pair it with the summary */
+  /* Compact 8/4 editorial spread: summary leads on left, spot illustration anchors right */
   .briefing-image--daily { display:flex; flex-direction:column; margin:0; }
 
-  .homepage-briefing .briefing-summary { position:relative; overflow:hidden; margin:0; display:flex; flex-direction:column; justify-content:center; padding:1.85rem 2.15rem 1.85rem 2.25rem; background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:inset 4px 0 0 var(--neon-pink), 0 4px 20px rgba(33,23,47,.05); }
-  .homepage-briefing .briefing-summary::before { content:"IN UN MINUTO"; display:block; margin-bottom:.75rem; font:800 .66rem/1 "Rubik", Arial, sans-serif; letter-spacing:.12em; color:var(--neon-violet); }
-  .homepage-briefing .briefing-summary p { font-family:"Source Serif 4", Georgia, serif; font-size:1.16rem; line-height:1.58; font-weight:500; margin:0; color:var(--text-strong); max-width:none; }
+  .homepage-briefing .briefing-summary { position:relative; overflow:hidden; margin:0; display:flex; flex-direction:column; justify-content:center; padding:1.75rem 2.1rem 1.75rem 2.2rem; background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:inset 4px 0 0 var(--neon-pink), 0 4px 20px rgba(33,23,47,.05); }
+  .homepage-briefing .briefing-summary::before { content:"IN UN MINUTO"; display:block; margin-bottom:.7rem; font:800 .66rem/1 "Rubik", Arial, sans-serif; letter-spacing:.12em; color:var(--neon-violet); }
+  .homepage-briefing .briefing-summary p { font-family:"Source Serif 4", Georgia, serif; font-size:1.14rem; line-height:1.58; font-weight:500; margin:0; color:var(--text-strong); max-width:none; }
 
-  .homepage-briefing:has(> .briefing-image--daily) > .briefing-summary { grid-column:1 / 6; }
-  .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily { grid-column:6 / 13; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(33,23,47,.05); }
-  .homepage-briefing .briefing-image--daily img { width:100%; height:100%; min-height:240px; max-height:320px; object-fit:cover; margin:0; border-radius:0; flex:1 1 auto; }
-  .homepage-briefing .briefing-image--daily figcaption { margin:0; padding:.72rem 1.05rem; font-size:.72rem; line-height:1.45; color:var(--muted); border-top:1px solid var(--border); background:var(--surface); }
+  .homepage-briefing:has(> .briefing-image--daily) > .briefing-summary { grid-column:1 / 9; }
+  .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily { grid-column:9 / 13; background:#f4efea; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(33,23,47,.05); }
+  .homepage-briefing .briefing-image--daily img { width:100%; height:100%; min-height:170px; max-height:225px; aspect-ratio:4 / 3; object-fit:contain; margin:0; border:0; border-left:0; border-radius:0; background:#f4efea; flex:1 1 auto; }
+  .homepage-briefing .briefing-image--daily img[src*="dot-field"] { object-fit:cover; background:#251848; }
+  .homepage-briefing .briefing-image--daily figcaption { margin:0; padding:.6rem .9rem; font-size:.7rem; line-height:1.4; color:var(--muted); border-top:1px solid var(--border); background:var(--surface); }
 
   /* Editorial split-column news cards: comfortable ~64ch reading measure on left,
      scannable sources rail on right, clean share button in top-right corner */
@@ -760,12 +766,13 @@ body { background:#f7f7f5; color:#202b35; }
 
   /* Theme-specific desktop surface & contrast refinements */
   .theme-nord-dark .homepage-briefing .briefing-summary,
-  .theme-nord-dark .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily,
   .theme-nord-dark .briefing-item,
   .theme-nord-dark .watch-list,
   .theme-nord-dark .all-sources,
   .theme-nord-dark .compact-archive .post-feed-item,
   .theme-nord-dark .page .archive-feed .post-feed-item { background:#15121d; border-color:#322749; box-shadow:0 6px 24px rgba(0,0,0,.32); }
+  .theme-nord-dark .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily { background:#f4efea; border-color:#322749; box-shadow:0 6px 24px rgba(0,0,0,.32); }
+  .theme-nord-dark .homepage-briefing:has(> .briefing-image--daily img[src*="dot-field"]) > .briefing-image--daily { background:#15121d; }
   .theme-nord-dark .homepage-briefing .briefing-summary { box-shadow:inset 4px 0 0 var(--neon-pink), 0 6px 24px rgba(0,0,0,.32); }
   .theme-nord-dark .watch-list { box-shadow:inset 4px 0 0 var(--neon-violet), 0 6px 24px rgba(0,0,0,.32); }
   .theme-nord-dark .homepage-briefing .briefing-summary::before,
@@ -779,12 +786,13 @@ body { background:#f7f7f5; color:#202b35; }
   .theme-nord-dark .briefing-item > .more-to-know li a { background:#15121d; border-color:#443466; }
 
   .theme-nord-color .homepage-briefing .briefing-summary,
-  .theme-nord-color .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily,
   .theme-nord-color .briefing-item,
   .theme-nord-color .watch-list,
   .theme-nord-color .all-sources,
   .theme-nord-color .compact-archive .post-feed-item,
   .theme-nord-color .page .archive-feed .post-feed-item { background:#2f1d59; border-color:#5b428a; box-shadow:0 8px 26px rgba(14,7,32,.32); }
+  .theme-nord-color .homepage-briefing:has(> .briefing-image--daily) > .briefing-image--daily { background:#f4efea; border-color:#5b428a; box-shadow:0 8px 26px rgba(14,7,32,.32); }
+  .theme-nord-color .homepage-briefing:has(> .briefing-image--daily img[src*="dot-field"]) > .briefing-image--daily { background:#2f1d59; }
   .theme-nord-color .homepage-briefing .briefing-summary { box-shadow:inset 4px 0 0 var(--neon-sun), 0 8px 26px rgba(14,7,32,.32); }
   .theme-nord-color .watch-list { box-shadow:inset 4px 0 0 var(--neon-sun), 0 8px 26px rgba(14,7,32,.32); }
   .theme-nord-color .homepage-briefing .briefing-summary::before,

@@ -12,8 +12,7 @@ sources_count: 26
 </div>
 
 <figure class="briefing-image briefing-image--daily">
-  <img src="/assets/images/briefing/daily/2026-12-19-bundesrat-berlin-dot-field.webp" alt="Sede del Bundesrat tedesco nell’ex Preußisches Herrenhaus a Berlino, trattata in Dot field, per la notizia sul voto dei Länder sul gruppo di lavoro sull’AfD" loading="eager">
-  <figcaption>La sede del Bundesrat tedesco (Preußisches Herrenhaus) a Berlino, dove dodici Länder hanno approvato il gruppo di lavoro per valutare eventuali passi legali contro l’AfD. Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Berlin_-_Herrenhaus-Bundesrat.jpg">pagina del file</a>, Andreas Steinhoff, Attribution.</figcaption>
+  <img src="/assets/images/briefing/daily/2026-12-19-bundesrat-berlin-editorial.webp" alt="Illustrazione editoriale della sede del Bundesrat tedesco a Berlino con una bilancia, per la notizia sul voto dei Länder sul gruppo di lavoro sull’AfD" loading="eager">
 </figure>
 
 <article class="briefing-item">
@@ -144,6 +143,5 @@ sources_count: 26
     <li><a href="https://www.faz.net/aktuell/wirtschaft/klima-nachhaltigkeit/gasversorgung-das-grosse-hoffen-auf-einen-milden-winter-201784714.html">F.A.Z. — Approvvigionamento di gas e rischi per il Sud</a></li>
     <li><a href="https://www.deutschlandfunk.de/paypal-alternative-wero-waechst-laut-sparkassen-auf-12-6-millionen-nutzer-100.html">Deutschlandfunk — Crescita di Wero a 12,6 milioni di utenti</a></li>
     <li><a href="https://www.faz.net/aktuell/finanzen/wero-waechst-mehr-als-12-millionen-nutzer-in-deutschland-als-paypal-alternative-accg-201791408.html">F.A.Z. — Oltre dodici milioni di utenti Wero in Germania</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Berlin_-_Herrenhaus-Bundesrat.jpg">Wikimedia Commons — Immagine editoriale</a></li>
   </ul>
 </section>
