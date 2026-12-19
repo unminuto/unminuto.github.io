@@ -36,6 +36,9 @@
               <span class="masthead-byline">{{ site.tagline }}</span>
               {% endif %}
             </h3>
+            <nav class="masthead-nav" aria-label="Navigazione principale">
+              {% for item in site.sidebar.items %}<a class="masthead-nav-link{% if page.url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
+            </nav>
             <div class="masthead-actions">
               <div class="theme-menu-wrap">
                 <details class="theme-menu">
