@@ -1,0 +1,7 @@
+Sicurezza digitale: attacco con IA contro il DAAD, allerta BSI per il portafoglio federale «d-you»
+
+Cresce l’allarme cybersicurezza sulle infrastrutture pubbliche tedesche alla vigilia del nuovo anno. Il Servizio tedesco per lo scambio accademico (DAAD) di Bonn ha subito un grave attacco informatico che, secondo il segretario generale Sicks intervistato da Deutschlandfunk , è stato condotto con il supporto dell’intelligenza artificiale per l’ampiezza dell’operazione: dati di utenti, tra cui indirizzi e-mail, sono stati sottratti e i sistemi vulnerabili sono stati scollegati dalla rete. Al contempo, in vista del lancio del 2 gennaio 2027 della app «d-you», il portafoglio digitale del governo federale, l’autorità per la sicurezza informatica (BSI) ha imposto condizioni stringenti e sia il BSI sia il ministero del Digitale mettono in conto attacchi hacker fin dal debutto, segnala l’ Handelsblatt ; resta da verificare se le password degli utenti del DAAD siano state compromesse e come reggerà «d-you» al primo stress test pubblico.
+
+Leggi tutte le notizie, le fonti e il contesto nel briefing giornaliero di un minuto: https://unminuto.news/2026/12/23/briefing-del-23-dicembre/
+
+#Germania #NotizieGermania #GermaniaInBreve #unminuto #Digitale #Cybersicurezza
