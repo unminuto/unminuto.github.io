@@ -1,0 +1,7 @@
+Identità digitale: il 2 gennaio debutta l’app «d-you» nonostante l’allarme del Chaos Computer Club
+
+Il ministero federale del Digitale ha confermato per il 2 gennaio il lancio negli app store di Apple e Google di «d-you», l’applicazione volontaria che attua in Germania il portafoglio europeo d’identità digitale (EUDI-Wallet) consentendo di custodire sullo smartphone carta d’identità e altri documenti ( F.A.Z. ). Alla vigilia del debutto, tuttavia, esperti di sicurezza informatica intervenuti al congresso del Chaos Computer Club (CCC) hanno dimostrato come eventuali attaccanti potrebbero sfruttare l’app per sottrarre identità digitali ( Handelsblatt ). Nonostante i rilievi emersi sulla vulnerabilità del sistema, il ministro federale del Digitale Karsten Wildberger intende mantenere invariata la data di avvio del 2 gennaio, lasciando aperto il dibattito sull’affidabilità del rilascio iniziale.
+
+Leggi tutte le notizie, le fonti e il contesto nel briefing giornaliero di un minuto: https://unminuto.news/2026/12/29/briefing-del-29-dicembre/
+
+#Germania #NotizieGermania #GermaniaInBreve #unminuto #Digitale #Cybersicurezza
