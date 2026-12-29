@@ -86,10 +86,18 @@
     document.addEventListener('DOMContentLoaded', function () {
       var germanHosts = [
         'tagesschau.de', 'deutschlandfunk.de', 'zeit.de', 'faz.net',
-        'handelsblatt.com', 'sueddeutsche.de', 'dw.com', 'bundesregierung.de'
+        'handelsblatt.com', 'sueddeutsche.de', 'spiegel.de', 'dw.com',
+        'bundesregierung.de'
       ];
 
-      function isGermanHost(hostname) {
+      function isGermanHost(url) {
+        var hostname = url.hostname.toLowerCase();
+        if (hostname === 'dw.com' || hostname.slice(-7) === '.dw.com') {
+          return !/^\/en(\/|$)/i.test(url.pathname);
+        }
+        if (hostname.slice(-3) === '.de') {
+          return true;
+        }
         return germanHosts.some(function (host) {
           return hostname === host || hostname.slice(-(host.length + 1)) === '.' + host;
         });
@@ -107,7 +115,7 @@
         if (url.hostname.endsWith('.translate.goog')) return rawUrl;
 
         var translated = new URL(
-          'https://' + url.hostname.replace(/\./g, '-') + '.translate.goog' + url.pathname
+          'https://' + url.hostname.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog' + url.pathname
         );
         url.searchParams.forEach(function (value, key) {
           translated.searchParams.set(key, value);
@@ -119,16 +127,19 @@
         return translated.toString();
       }
 
-      document.querySelectorAll('.source-line a, .inline-source').forEach(function (link) {
+      document.querySelectorAll('.source-line a, .inline-source, .briefing-item p a, .all-sources a').forEach(function (link) {
         var originalUrl = link.getAttribute('href');
         if (!originalUrl) return;
 
-        var markedGerman = link.querySelector('.source-lang') &&
-          link.querySelector('.source-lang').textContent.trim().toUpperCase() === 'D';
+        var sourceContainer = link.closest('.source-line') || link;
+        var langBadge = sourceContainer.querySelector('.source-lang');
+        var langCode = langBadge ? langBadge.textContent.trim().toUpperCase() : '';
+        if (langCode === 'I' || langCode === 'E') return;
+
         var parsed;
         try { parsed = new URL(originalUrl, window.location.href); } catch (error) { return; }
 
-        if (markedGerman || isGermanHost(parsed.hostname)) {
+        if (langCode === 'D' || isGermanHost(parsed)) {
           link.setAttribute('href', translateUrl(parsed.href));
           link.setAttribute('data-original-url', parsed.href);
         }
